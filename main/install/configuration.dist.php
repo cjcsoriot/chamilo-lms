@@ -1949,6 +1949,16 @@ $_configuration['auth_password_links'] = [
 // Default items per page in main/mySpace/users.php
 // $_configuration['my_space_users_items_per_page'] = 10;
 
+//Add an expected theorical time spent in a course to show in main/mySpace/myStudents.php and main/session/resume_session.php
+//Create an extra field for courses with identifier "theoretical_time"
+//$_configuration['display_theoretical_time'] = false;
+
+// Show subscription column in session course list on main/mySpace/myStudents.php
+//$_configuration['display_session_subscription_column'] = false;
+
+// Enable improved tracking section in main/mySpace/myStudents.php
+//$_configuration['improve_tracking_in_mystudent_php'] = false;
+
 // Add teachers column in course list.
 // $_configuration['add_teachers_in_course_list'] = false;
 
@@ -2288,6 +2298,13 @@ VALUES (21, 13, 'send_notification_at_a_specific_date', 'Send notification at a 
 
 // Enable image upload as file when doing a copy in the content or a drag and drop.
 //$_configuration['enable_uploadimage_editor'] = false;
+
+// Automatic image resize before upload image with CKEditor
+/*$_configuration['wysiwyg_image_auto_resize_max'] = [
+    'w'=> 800, //max width
+    'h' => 600, //max height
+    'mb' => 2 //max size (in MB)
+];*/
 
 // Ckeditor settings.
 //$_configuration['editor_settings'] = ['config' => ['youtube_responsive' => true, 'image_responsive' => true]];
@@ -2664,10 +2681,12 @@ INSERT INTO extra_field (extra_field_type, field_type, variable, display_text, d
     'session_end_date_header' => 'Fecha Fin',
     'user_firstname_header' => 'Nombre',
     'user_lastname_header' => 'Apellido 1',
+    'course_field_value' => 'CURSO',
     'session_fields' => [
         '0' => [
             'header' => '1st session header',
-            'field' => 'modalidad'
+            'field' => 'modalidad',
+            'numberOfLetter' => 3
         ],
         '1' => [
             'header' => 'Sesion header without value',
@@ -2694,3 +2713,5 @@ INSERT INTO extra_field (extra_field_type, field_type, variable, display_text, d
         ],
     ],
 ]; */
+// Extra field variable name to validate as unique per URL during user registration (e.g. 'dni')
+//$_configuration['extra_field_to_validate_on_user_registration'] = ''; // set in admin or directly (e.g. 'dni')
